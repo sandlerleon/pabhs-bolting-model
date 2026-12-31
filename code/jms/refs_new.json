@@ -1,0 +1,173 @@
+{
+ "lee1958": {
+  "doi": "10.1109/TIT.1958.1057446",
+  "authors": [
+   "Lee C"
+  ],
+  "title": "Some properties of nonbinary error-correcting codes",
+  "container": "IEEE Transactions on Information Theory",
+  "year": 1958,
+  "volume": "4",
+  "issue": "2",
+  "page": "77-82",
+  "type": "journal-article",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "event": ""
+ },
+ "heldkarp1962": {
+  "doi": "10.1137/0110015",
+  "authors": [
+   "Held M",
+   "Karp RM"
+  ],
+  "title": "A Dynamic Programming Approach to Sequencing Problems",
+  "container": "Journal of the Society for Industrial and Applied Mathematics",
+  "year": 1962,
+  "volume": "10",
+  "issue": "1",
+  "page": "196-210",
+  "type": "journal-article",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "event": ""
+ },
+ "motosh1976": {
+  "doi": "10.1115/1.3439041",
+  "authors": [
+   "Motosh N"
+  ],
+  "title": "Development of Design Charts for Bolts Preloaded up to the Plastic Range",
+  "container": "Journal of Engineering for Industry",
+  "year": 1976,
+  "volume": "98",
+  "issue": "3",
+  "page": "849-851",
+  "type": "journal-article",
+  "publisher": "ASME International",
+  "event": ""
+ },
+ "bickford2007": {
+  "doi": "10.1201/9780849381874",
+  "authors": [
+   "Bickford JH"
+  ],
+  "title": "Introduction to the Design and Behavior of Bolted Joints",
+  "container": "",
+  "year": 2007,
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "type": "reference-book",
+  "publisher": "CRC Press",
+  "event": ""
+ },
+ "hopcroft1971": {
+  "doi": "10.1016/B978-0-12-417750-5.50022-1",
+  "authors": [
+   "Hopcroft J"
+  ],
+  "title": "AN n log n ALGORITHM FOR MINIMIZING STATES IN A FINITE AUTOMATON",
+  "container": "Theory of Machines and Computations",
+  "year": 1971,
+  "volume": "",
+  "issue": "",
+  "page": "189-196",
+  "type": "book-chapter",
+  "publisher": "Elsevier",
+  "event": ""
+ },
+ "moore1956": {
+  "doi": "10.1515/9781400882618-006",
+  "authors": [
+   "Moore EF"
+  ],
+  "title": "Gedanken-Experiments on Sequential Machines",
+  "container": "Automata Studies. (AM-34)",
+  "year": 1956,
+  "volume": "",
+  "issue": "",
+  "page": "129-154",
+  "type": "book-chapter",
+  "publisher": "Princeton University Press",
+  "event": ""
+ },
+ "beater2007": {
+  "doi": "10.1007/978-3-540-69471-7",
+  "authors": [
+   "Beater P"
+  ],
+  "title": "Pneumatic Drives",
+  "container": "",
+  "year": 2007,
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "type": "book",
+  "publisher": "Springer Berlin Heidelberg",
+  "event": ""
+ },
+ "metropolis1949": {
+  "doi": "10.1080/01621459.1949.10483310",
+  "authors": [
+   "Metropolis N",
+   "Ulam S"
+  ],
+  "title": "The Monte Carlo Method",
+  "container": "Journal of the American Statistical Association",
+  "year": 1949,
+  "volume": "44",
+  "issue": "247",
+  "page": "335-341",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "event": ""
+ },
+ "efron1979": {
+  "doi": "10.1214/aos/1176344552",
+  "authors": [
+   "Efron B"
+  ],
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "container": "The Annals of Statistics",
+  "year": 1979,
+  "volume": "7",
+  "issue": "1",
+  "page": "1-26",
+  "type": "journal-article",
+  "publisher": "Institute of Mathematical Statistics",
+  "event": ""
+ },
+ "mckay1979": {
+  "doi": "10.1080/00401706.1979.10489755",
+  "authors": [
+   "McKay MD",
+   "Beckman RJ",
+   "Conover WJ"
+  ],
+  "title": "Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code",
+  "container": "Technometrics",
+  "year": 1979,
+  "volume": "21",
+  "issue": "2",
+  "page": "239-245",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited",
+  "event": ""
+ },
+ "mourtzis2014": {
+  "doi": "10.1016/j.procir.2014.10.032",
+  "authors": [
+   "Mourtzis D",
+   "Doukas M",
+   "Bernidaki D"
+  ],
+  "title": "Simulation in Manufacturing: Review and Challenges",
+  "container": "Procedia CIRP",
+  "year": 2014,
+  "volume": "25",
+  "issue": "",
+  "page": "213-229",
+  "type": "journal-article",
+  "publisher": "Elsevier BV",
+  "event": ""
+ }
+}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figures 1-8 for the IJAMT manuscript, all drawn from pabhs_results.json and
+"""Figures 1-8 for the manuscript, all drawn from pabhs_results.json and
 plc_verify_results.json (Figure 1 and 3 are schematics). 300 dpi PNG + TIFF.
 
     python make_figures.py
@@ -30,7 +30,7 @@ BLUE, RED, GREEN, GREY, ORANGE, PURPLE = "#1b6ca8", "#c1553b", "#3f8f4a", "#7a7a
 
 def save(fig, name):
     """300 dpi PNG for embedding in the manuscript; 600 dpi TIFF for separate upload
-    (Springer's minimum for combination artwork, i.e. charts with text)."""
+    (the usual journal minimum for combination artwork, i.e. charts with text)."""
     png = os.path.join(OUT, name + ".png")
     fig.savefig(png, dpi=DPI, bbox_inches="tight")
     tif = os.path.join(OUT, name + ".tif")

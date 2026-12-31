@@ -5,8 +5,8 @@ ORCID [0009-0007-4584-808X](https://orcid.org/0009-0007-4584-808X)
 
 Models, verification and figures for *"Automated bolting and head handling for
 multi-flange pressure-vessel closures: a simulation-based design evaluation with a
-delayed-coking case study,"* submitted to **The International Journal of Advanced
-Manufacturing Technology**.
+delayed-coking case study,"* submitted to the **Journal of Manufacturing Systems**
+(release v1.1.0; v1.1.0 adds derivations and analyses to v1.0.0, see below).
 
 > **Every performance figure here is a model prediction from stated assumptions.**
 > No system has been built or tested. The step-time ranges, bolt-circle diameters and
@@ -41,6 +41,19 @@ each target.
 | With a resume rule | 0 deadlocks, 0 safety violations; every interlock mutant detected |
 | Pneumatic head lift | needs a counterbalance carrying ≥ 70 % of a 10 t head |
 
+## Added in v1.1.0
+
+| Topic | What was added | Result |
+|---|---|---|
+| Rail-travel equation (Eq. 3) | derivation from arc length + cyclic (Lee) distance; independent geometric recomputation | 27 cases, exact agreement |
+| State-machine figure (Fig. 3) | state machine redrawn (vector PDF + 600 dpi TIFF) | `figures/figure3_state_machine.png` |
+| States and transitions | Moore-machine formalism; partition-refinement minimality test; closed-form state counts; full transition table; verification at the real flange sizes | 145 classes at N = 12, no mergeable modes; \|S\|(N) = 46N + 163 exactly for N = 1–24; N = 48: 2,371 states, 1,213,952 transitions, 0 violations, 0 deadlocks |
+| Monte Carlo procedure | 20 random variables, PCG64 seed, common random numbers; bootstrap (2,000), 20 seeds, 3 Latin hypercube designs | median of B 1.823 h [1.818, 1.828]; P(≤ 2.5 h) 0.980 [0.978, 0.982]; seed SD ≤ 0.014 h |
+| Derivations of Eqs. 9–12 | K from thread friction (μ ≈ 0.12–0.15 for K = 0.16–0.20); ISO 724 stress area; GUM error propagation checked against sampling; cylinder force balance | Eq. 11 within 3 % for CV_K ≤ 0.10, −27 % at 0.20 (results use sampling) |
+
+No v1.0.0 result changed: `jms/revision_analyses.py` asserts that the published medians are
+reproduced before running anything new.
+
 ## Contents
 
 ```
@@ -54,10 +67,15 @@ code/
   make_figures.py       Figures 1–10 (300 dpi PNG + TIFF)
   harvest_refs.py       Crossref metadata + abstracts for every DOI reference
   build_manuscript.py   manuscript; every number read from the JSON outputs
-  build_cover_letter.py cover letter
-  audit_manuscript.py   checks the document against the model and against itself
-figures/                Figures 1–10
-manuscript/             manuscript and cover letter
+  jms/revision_analyses.py   v1.1.0 analyses -> jms/revision_results.json
+  jms/make_figures_jms.py    redrawn Fig. 3 and convergence Fig. A.1
+  jms/make_jms_build.py      derives jms/build_manuscript_jms.py from build_manuscript.py
+                             by asserted text replacements (the diff from the v1.0.0
+                             version is exactly what that script lists)
+  jms/build_submission_items.py  highlights, cover letter, figure files
+  jms/crossref_new.py        Crossref metadata for the references added in v1.1.0
+figures/                Figures 1–10, A.1 (v1.0.0 Fig. 3 in _superseded/)
+manuscript/             JMS manuscript and highlights
 ```
 
 ## Reproducing
@@ -69,12 +87,16 @@ python pabhs_model.py      # -> pabhs_results.json (seed 20260925, 20,000 sample
 python plc_verify.py       # -> plc_verify_results.json
 python make_figures.py     # -> figures/
 python build_manuscript.py
-python audit_manuscript.py
+# v1.1.0 additions
+python jms/revision_analyses.py   # -> jms/revision_results.json (~5 min)
+python jms/make_figures_jms.py
+python jms/make_jms_build.py && python jms/build_manuscript_jms.py   # set PABHS_OUT for the output folder
 ```
 
 ## Citation
 
-- Code and model: [10.5281/zenodo.22969548](https://doi.org/10.5281/zenodo.22969548) (release v1.0.0)
+- Code and model, all versions (resolves to the latest): [10.5281/zenodo.22969547](https://doi.org/10.5281/zenodo.22969547)
+- Release v1.0.0: [10.5281/zenodo.22969548](https://doi.org/10.5281/zenodo.22969548)
 - Manuscript preprint: [10.5281/zenodo.22969550](https://doi.org/10.5281/zenodo.22969550)
 
 ## License

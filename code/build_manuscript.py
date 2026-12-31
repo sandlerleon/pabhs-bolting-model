@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the IJAMT manuscript. Every number is read from pabhs_results.json and
+"""Build the v1.0.0 manuscript. Every number is read from pabhs_results.json and
 plc_verify_results.json; every DOI reference from the harvest_refs.py verification.
 
     python build_manuscript.py
@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = r"C:\Users\Leon\Downloads\PABHS_IJAMT"
+OUT = r"C:\Users\Leon\Downloads\PABHS_v1"
 R = json.load(io.open(os.path.join(HERE, "pabhs_results.json"), encoding="utf-8"))
 V = json.load(io.open(os.path.join(HERE, "plc_verify_results.json"), encoding="utf-8"))
 DOIREFS = json.load(io.open(os.path.join(HERE, "_refs.json"), encoding="utf-8"))
@@ -1132,7 +1132,7 @@ for i, tag in enumerate(ORDER, 1):
 os.makedirs(OUT, exist_ok=True)
 doc.core_properties.author = "Leon Sandler"
 doc.core_properties.title = TITLE
-path = os.path.join(OUT, "PABHS_IJAMT_Manuscript.docx")
+path = os.path.join(OUT, "PABHS_Manuscript_v1.docx")
 doc.save(path)
 words = sum(len(p.text.split()) for p in doc.paragraphs)
 print("abstract words:", len(ABSTRACT.split()))
