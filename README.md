@@ -111,6 +111,7 @@ code/
                              air-supply sensitivity, state-count check -> jms/revision3_results.json
   jms/make_jms_build3.py     derives jms/build_manuscript_jms3.py (the submitted version)
   jms/build_response3.py     record of the third feedback round (A–E)
+  jms/rubriq_merge3.py       selective merge of the copyedited manuscript (jms/rubriq/)
   benchmarks/                preprocessing script + derived benchmark tables
 figures/                Figures 1–15, A.1 (earlier Fig. 3 versions in _superseded/)
 manuscript/             JMS manuscript and highlights
@@ -136,14 +137,16 @@ python jms/make_figures_jms2.py
 python jms/revision3_analyses.py  # -> jms/revision3_results.json (~10 min)
 python jms/make_figures_jms.py && python jms/make_figures_jms2.py
 python jms/make_jms_build.py && python jms/make_jms_build2.py && python jms/make_jms_build3.py
-python jms/build_manuscript_jms3.py   # submitted manuscript
+python jms/build_manuscript_jms3.py   # manuscript before copyediting
+python jms/rubriq_merge3.py jms/rubriq/PABHS_JMS_Manuscript_rub.docx out.docx   # submitted version:
+    # US-English copyedit kept, sense-changing edits reversed (listed and asserted in the script)
 ```
 
 ## Citation
 
 - Code and model, all versions (resolves to the latest): [10.5281/zenodo.22969547](https://doi.org/10.5281/zenodo.22969547)
 - Release v1.0.0: [10.5281/zenodo.22969548](https://doi.org/10.5281/zenodo.22969548)
-- Manuscript preprint: [10.5281/zenodo.22969550](https://doi.org/10.5281/zenodo.22969550)
+- Manuscript preprint, all versions: [10.5281/zenodo.22969549](https://doi.org/10.5281/zenodo.22969549); JMS manuscript v2.0.0: [10.5281/zenodo.25860331](https://doi.org/10.5281/zenodo.25860331)
 
 ## License
 

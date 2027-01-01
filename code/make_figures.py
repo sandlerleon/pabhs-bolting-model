@@ -277,7 +277,7 @@ save(fig, "figure10_fmea")
 # ------------------------------------------------------------------ Figure 6
 O = np.load("_mc_opt.npy") / 3600.0          # [bolting|complete, config, sample]
 names6 = ["1 head\n(baseline)", "A  4 heads\n1 carousel", "B  + 4 transfer\nchannels",
-          "C  + 2 star\npasses", "D  + optimised\nsequence", "E  + pipelined\nservicing"]
+          "C  + 2 star\npasses", "D  + optimized\nsequence", "E  + pipelined\nservicing"]
 fig, axs = plt.subplots(1, 2, figsize=(9.2, 3.8), sharey=True)
 for ax, k, title in ((axs[0], 0, "A   Bolting time, 92 bolts"),
                      (axs[1], 1, "B   Complete operation (open + close)")):

@@ -117,7 +117,7 @@ def fig12():
         a.annotate(nm, (x_, y1), xytext=(-3 if nm == "F" else 3, dy), textcoords="offset points", fontsize=8,
                    fontweight="bold", ha="right" if nm == "F" else "left")
     a.scatter([], [], marker="o", s=18, color=GREY, label="filled: expected-delay; open: worst case")
-    a.set_xlabel("Normalised equipment cost  \u03a3(r + 0.5c)")
+    a.set_xlabel("Normalized equipment cost  \u03a3(r + 0.5c)")
     a.set_ylabel("P(bolting \u2264 2.5 h)")
     a.set_ylim(-0.02, 1.04)
     a.set_title("(a) Cost\u2013attainment trade-off")
@@ -214,7 +214,7 @@ def fig14():
               ("B: 4 heads, 3 star passes", BLUE, None, lambda k: E3["cases"][k]["48-bolt head, 4 heads (B)"]),
               ("F, R: 8 heads, 3 star passes", PINK, "xxx", lambda k: E3["cases"][k]["48-bolt head, 8 heads (F)"]),
               ("C: 4 heads, 2 star passes", ORNG, "///", lambda k: G["flange_48"][k]["C: 4 heads, 2 star passes"]),
-              ("D: optimised, 2 passes", VERM, "...",
+              ("D: optimized, 2 passes", VERM, "...",
                lambda k: G["flange_48"][k]["D: 4 heads, optimised sequence, 2 passes"])]
     x = np.arange(len(ks)); w = 0.16
     for j, (lab, col, hat, get) in enumerate(series):

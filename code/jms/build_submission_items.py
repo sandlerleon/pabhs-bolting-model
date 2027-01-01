@@ -62,7 +62,7 @@ os.makedirs(OUT, exist_ok=True)
 # ------------------------------------------------------------------ highlights
 HL = [
     "Cycle-time framework shows the bottleneck migrating as tools and feeders are added",
-    "Event-level simulation: synchronised heads make expected-delay models optimistic",
+    "Event-level simulation: synchronized heads make expected-delay models optimistic",
     "Per-flange allocation meets the target \u226595%% of the time in every model, %.0f%% cheaper"
     % (100 * SAVE_R),
     "Public torque\u2013preload data confirm nut-factor scatter, not tool accuracy, governs",
