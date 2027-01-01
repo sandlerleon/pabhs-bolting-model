@@ -1,12 +1,12 @@
-# Automated bolting and head handling for multi-flange pressure-vessel closures
+# Throughput-constrained design and formal verification of automated multi-tool assembly systems
 
 Leon Sandler, Independent Researcher — sandler.leon@gmail.com
 ORCID [0009-0007-4584-808X](https://orcid.org/0009-0007-4584-808X)
 
-Models, verification and figures for *"Automated bolting and head handling for
-multi-flange pressure-vessel closures: a simulation-based design evaluation with a
-delayed-coking case study,"* submitted to the **Journal of Manufacturing Systems**
-(release v1.1.0; v1.1.0 adds derivations and analyses to v1.0.0, see below).
+Models, verification, benchmarks and figures for *"Throughput-constrained design and formal
+verification of automated multi-tool assembly systems: a pressure-vessel closure case study,"*
+submitted to the **Journal of Manufacturing Systems** (release v1.2.0; v1.1.0 and v1.2.0 add
+analyses to v1.0.0, see below).
 
 > **Every performance figure here is a model prediction from stated assumptions.**
 > No system has been built or tested. The step-time ranges, bolt-circle diameters and
@@ -27,11 +27,11 @@ each target.
 | Bolting time, 1 torque head per flange | median **7.96 h**; best case 2.96 h — cannot meet 2.5 h |
 | Bolting time, 4 synchronised heads per flange (A) | median **2.28 h**; ≤ 2.5 h in 73 % of samples |
 | Rate-limiting element with 4 heads | the **carousel** (26 % of bottom-flange time) |
-| B: + one bolt-transfer channel per head — **preferred for experimental development** (legacy procedure unchanged) | **1.82 h**; ≤ 2.5 h in 98 % (92 % with correlated inputs) |
+| B: + one bolt-transfer channel per head — best *uniform* configuration (legacy procedure unchanged) | **1.82 h**; ≤ 2.5 h in 98 % (92 % with correlated inputs; 74–86 % in the event-level simulation, v1.2.0) |
 | C: + one fewer star pass (needs preload validation) | **1.60 h**; ≤ 2.5 h in 100 % |
 | D: + exactly optimised tool path (Held–Karp, load-spreading constraint) | 1.57 h — little gain: the opposite-bolt rule fixes most travel |
 | E: + pipelined servicing | 1.57 h — no gain: bottom head is critical in every phase |
-| Complete operation (bolting + heads + gaskets + leak test), best config | **3.43 h**; never ≤ 2.5 h — servicing steps alone are ≥ 1.12 h |
+| Complete operation (bolting + heads + gaskets + leak test) | B **3.68 h**, R 3.46 h, F 3.51 h (3.43 h only for the unqualified D/E); never ≤ 2.5 h |
 | Ranking 1 > 2 > 4 heads > 4 heads + 4 channels | held across all 20,000 simulated samples under uniform, triangular and correlated inputs |
 | Servicing envelope for a 2.5 h complete operation | ≤ 41 min (B) or 54 min (C) vs 1.85 h median assumed |
 | Time budget the 2.5 h target implies | 23 s per bolt-pass vs 75 s modelled |
@@ -54,6 +54,34 @@ each target.
 No v1.0.0 result changed: `jms/revision_analyses.py` asserts that the published medians are
 reproduced before running anything new.
 
+## Added in v1.2.0
+
+| Topic | What was added | Result |
+|---|---|---|
+| Configuration framework | T_f(N, r, c) decomposition, regime boundaries, 35 synthetic configurations | bottleneck migrates tool work → transfer → supporting ops; B is supporting-bound; surrogate within 2.5 % |
+| Per-flange allocation | min Σ(r + αc) s.t. P(bolting ≤ 2.5 h) ≥ 0.95, first under M1 (F), then under **all six** variability models (robust, 1,575 allocations, confirmed on independent draws) | **R** (8 heads + 2 channels bottom, 4 + 2 top, 1 + 1 inlet): worst case 0.958 (search) / 0.960 (confirmation), 14 % cheaper than B, same for α = 0.25–1; F (4 + 1 top) is near-robust only (worst case 0.941) |
+| Discrete-event simulation | individual retries/reviews, per-bolt variation, head synchronisation, channel queues, shared air | expected-delay model is optimistic for multi-head stations: B 0.98 → 0.74–0.86 |
+| Elastic interaction | linear bolt-interaction model, benchmarked on a published M72 flange study; eight simultaneous heads on the 48-bolt head; attainment vs number of check passes | pattern within 0.25 pp; 8 heads = 1 or 4 heads for local coupling, better for flange-wide coupling; compliant joints need 4 check passes → robust allocation costs 21 units |
+| Preload benchmark | Farias torque–clamp-force data (48 tests), held-out prediction | MAPE 3.3 % (per condition), 15.7 % (per friction class) |
+| Operation-time benchmark | West & Deuse screw-driving data (22,500 operations) as empirical multipliers | ranking of medians unchanged; B 0.83 / 0.74 |
+| Controller v2 | gas check before bolting, head-lock and per-bolt physical engagement confirmation, protected resume memory; invariants I1–I11 on every transition, progress P1, recovery P2, alternation P3 | v1 fails I1, I8–I10, P2, P3; v2 passes all at N = 4–48 (22N + 70 states); 14/14 mutants detected |
+| Shared compressed air | drum-wide supply for K tools, tool time × max(1, R/K) | R keeps ≥ 0.95 for K ≥ 12 of its 13 tools; 0.91 at K = 10 |
+
+## Benchmark data (not redistributed in raw form)
+
+The derived tables `code/benchmarks/farias_runs.csv` and `code/benchmarks/screw_driving_ops.csv`
+are extracted from two public datasets, both CC BY 4.0:
+
+- Farias A. *Dataset on force and torque for fastener clamping*, Mendeley Data v4,
+  [10.17632/jffwrb4pcd.4](https://doi.org/10.17632/jffwrb4pcd.4) (described in Ferreira et al.,
+  Data in Brief 52 (2024) 110022). Save the archive as `code/benchmarks/data/farias/farias_v4.zip`.
+- West N, Deuse J. *Industrial screw driving dataset collection*, Zenodo v1.2.4,
+  [10.5281/zenodo.23853641](https://doi.org/10.5281/zenodo.23853641). Save
+  `s01_variations-in-thread-degradation.zip`, `s02_variations-in-surface-friction.zip` and
+  `s04_variations-in-assembly-conditions-2.zip` in `code/benchmarks/data/west_deuse/`.
+
+Then `python -I benchmarks/preprocess_benchmarks.py` regenerates the two tables.
+
 ## Contents
 
 ```
@@ -74,7 +102,17 @@ code/
                              version is exactly what that script lists)
   jms/build_submission_items.py  highlights, cover letter, figure files
   jms/crossref_new.py        Crossref metadata for the references added in v1.1.0
-figures/                Figures 1–10, A.1 (v1.0.0 Fig. 3 in _superseded/)
+  jms/plc_verify2.py         v1.2.0 controller v2 + progress/recovery/alternation checks
+  jms/revision2_analyses.py  v1.2.0 analyses -> jms/revision2_results.json
+  jms/make_figures_jms2.py   Figures 11–15
+  jms/make_jms_build2.py     derives jms/build_manuscript_jms2.py from build_manuscript_jms.py
+  jms/build_response2.py     point-by-point record of the pre-submission feedback
+  jms/revision3_analyses.py  robust allocation, eight-head elastic check, check-pass and
+                             air-supply sensitivity, state-count check -> jms/revision3_results.json
+  jms/make_jms_build3.py     derives jms/build_manuscript_jms3.py (the submitted version)
+  jms/build_response3.py     record of the third feedback round (A–E)
+  benchmarks/                preprocessing script + derived benchmark tables
+figures/                Figures 1–15, A.1 (earlier Fig. 3 versions in _superseded/)
 manuscript/             JMS manuscript and highlights
 ```
 
@@ -91,6 +129,14 @@ python build_manuscript.py
 python jms/revision_analyses.py   # -> jms/revision_results.json (~5 min)
 python jms/make_figures_jms.py
 python jms/make_jms_build.py && python jms/build_manuscript_jms.py   # set PABHS_OUT for the output folder
+# v1.2.0 additions
+python jms/plc_verify2.py         # -> jms/plc_verify2_results.json
+python jms/revision2_analyses.py  # -> jms/revision2_results.json (~7 min)
+python jms/make_figures_jms2.py
+python jms/revision3_analyses.py  # -> jms/revision3_results.json (~10 min)
+python jms/make_figures_jms.py && python jms/make_figures_jms2.py
+python jms/make_jms_build.py && python jms/make_jms_build2.py && python jms/make_jms_build3.py
+python jms/build_manuscript_jms3.py   # submitted manuscript
 ```
 
 ## Citation

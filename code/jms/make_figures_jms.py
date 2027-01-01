@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Figures for the Journal of Manufacturing Systems version.
 
-  Fig. 3   state machine, redrawn for legibility; every
+  Fig. 3   state machine of the corrected controller (plc_verify2.py); every
            transition carries its Boolean guard and counter update, as in Table B.1.
   Fig. A.1 Monte Carlo convergence of the reported estimators (from revision_results.json).
 
@@ -23,6 +23,7 @@ ROOT = os.path.dirname(HERE)
 FIG = os.path.join(ROOT, "figures")
 RR = json.load(io.open(os.path.join(HERE, "revision_results.json"), encoding="utf-8"))
 V = json.load(io.open(os.path.join(ROOT, "plc_verify_results.json"), encoding="utf-8"))
+V2 = json.load(io.open(os.path.join(HERE, "plc_verify2_results.json"), encoding="utf-8"))
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.linewidth": 0.6})
 INK, MUTE = "#222222", "#555555"
@@ -63,7 +64,7 @@ def lab(ax, x, y, t, col=MUTE, ha="center", va="center", size=7.0):
 
 def fig3():
     fig, ax = plt.subplots(figsize=(7.4, 4.9))
-    ax.set_xlim(-1.25, 10.25); ax.set_ylim(-2.05, 5.25); ax.axis("off")
+    ax.set_xlim(-1.25, 10.25); ax.set_ylim(-2.75, 5.25); ax.axis("off")
     dx = 1.9
     xs = [i * dx for i in range(6)]
     yT, yB = 3.55, 1.45
@@ -77,20 +78,21 @@ def fig3():
     for x, (t, c) in zip(xs, bot):
         box(ax, x, yB, t, c, fills[c])
     up = H / 2 + 0.24
-    g_top = ["start", "gas_ok \u2227\ne > 0", "e = 0 \u2227\nconfirm", "(automatic)"]
+    g_top = ["start", "gas_ok \u2227\ne > 0", "e = 0 \u2227\nconfirm", "head_locked\n/ \u03c1 \u2190 \u2205"]
     for i, g in enumerate(g_top):
         arrow(ax, (xs[i] + W / 2 + 0.04, yT), (xs[i + 1] - W / 2 - 0.04, yT))
         lab(ax, (xs[i] + xs[i + 1]) / 2, yT + up, g)
-    g_bot = {5: "confirm", 4: "head_aligned /\ne \u2190 N, v \u2190 0", 3: "v = N",
-             2: "leak_ok /\n\u2113 \u2190 1", 1: "confirm\n(sign-off)"}
+    g_bot = {5: "confirm", 4: "head_aligned \u2227 gas_ok\n/ v \u2190 0, \u2113 \u2190 0", 3: "v = N",
+             2: "leak_ok /\n\u2113 \u2190 1", 1: "confirm\n/ \u03c1 \u2190 \u2205"}
     for i in (5, 4, 3, 2, 1):
         arrow(ax, (xs[i] - W / 2 - 0.04, yB), (xs[i - 1] + W / 2 + 0.04, yB))
         lab(ax, (xs[i] + xs[i - 1]) / 2, yB + up, g_bot[i])
     # counter self-loops
     arrow(ax, (xs[2] - 0.28, yT + H / 2), (xs[2] + 0.28, yT + H / 2), rad=-1.6)
-    lab(ax, xs[2], yT + H / 2 + 0.62, "torque_ok / e \u2190 e \u2212 1")
+    lab(ax, xs[2], yT + H / 2 + 0.62, "torque_ok \u2227 phys_ok / e \u2190 e \u2212 1")
     arrow(ax, (xs[3] - 0.28, yB - H / 2), (xs[3] + 0.28, yB - H / 2), rad=1.6)
-    lab(ax, xs[3], yB - H / 2 - 0.62, "torque_ok \u2227 angle_ok / v \u2190 v + 1")
+    lab(ax, xs[3], yB - H / 2 - 0.70, "e < N \u2227 phys_ok / e \u2190 e + 1\n"
+        "e = N \u2227 torque_ok \u2227 angle_ok \u2227 phys_ok / v \u2190 v + 1")
     # ATMOS CHECK -> GASKET when the drum is already open (e = 0): lane above the top row
     yL1, yL2 = yT + 1.12, yT + 1.42
     line(ax, [(xs[1] + 0.30, yT + H / 2), (xs[1] + 0.30, yL2), (xs[5], yL2)])
@@ -111,21 +113,21 @@ def fig3():
     box(ax, xs[2], yH, "HOLD", C_HOLD, "#FBF1E3")
     box(ax, xs[2], yE, "ESD SAFE", C_ESD, "#F8E9E7")
     for y, col, lin, lout in ((yH, C_HOLD, "\u00acgas_ok in UNBOLT or BOLT",
-                               "gas_ok \u2227 confirm: back to the interrupted mode"),
+                               "gas_ok \u2227 confirm: back to the interrupted mode \u03c1"),
                               (yE, C_ESD, "esd in any mode",
                                "reset \u2227 \u00acesd: to IDLE (resume via ATMOS CHECK)")):
         arrow(ax, (xs[2] - W / 2 - 0.85, y), (xs[2] - W / 2 - 0.04, y), col=col, ls="--")
         lab(ax, xs[2] - W / 2 - 0.92, y, lin, col=col, ha="right")
         arrow(ax, (xs[2] + W / 2 + 0.04, y), (xs[2] + W / 2 + 0.85, y), col=col, ls="--")
         lab(ax, xs[2] + W / 2 + 0.92, y, lout, col=col, ha="left")
-    fd = V["full_design"]["12"]; asp = V["as_specified"]["12"]
-    lab(ax, -1.2, -2.02,
-        "e = bolts engaged, v = bolts verified, \u2113 = leak test passed.  \u2020 After an interruption ATMOS CHECK also routes to "
-        "UNBOLT,\nBOLT, LEAK TEST or AWAIT SIGN-OFF (Table B.1).  "
-        "Exhaustive check, N = 12: %d reachable states, %d transitions, no invariant violated;\n"
-        "without the resume rule %d of %d states deadlock."
-        % (fd["states"], fd["transitions"], asp["deadlocked_states"], asp["states"]),
-        ha="left", va="bottom", size=6.4)
+    fd = V2["v2_full"]["12"]; asp = V2["v2_as_specified"]["12"]
+    lab(ax, -1.2, -1.42,
+        "e = bolts engaged, v = bolts verified, \u2113 = leak test passed, \u03c1 = interrupted operating mode (never a rest or abnormal mode).\n"
+        "\u2020 After an interruption ATMOS CHECK routes to UNBOLT, HEAD OPEN, BOLT, LEAK TEST or AWAIT SIGN-OFF (Table B.1).  "
+        "phys_ok = independent\nconfirmation of bolt engagement or removal.  Exhaustive check, N = 12: %d reachable states, %d transitions, all invariants, "
+        "progress and recovery\nproperties hold; without the resume rule %d of %d states deadlock."
+        % (fd["states"], fd["transitions"], asp["L1_failing_states"], asp["states"]),
+        ha="left", va="top", size=6.2)
     save(fig, "figure3_state_machine")
 
 

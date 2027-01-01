@@ -1,0 +1,528 @@
+{
+ "inputs": [
+  "gas_ok",
+  "esd",
+  "torque_ok",
+  "angle_ok",
+  "head_aligned",
+  "head_locked",
+  "leak_ok",
+  "phys_ok",
+  "start",
+  "confirm",
+  "reset"
+ ],
+ "input_vectors": 2048,
+ "modes": [
+  "IDLE",
+  "ATMOS_CHECK",
+  "UNBOLT",
+  "HEAD_OPEN",
+  "OPEN",
+  "GASKET",
+  "HEAD_CLOSE",
+  "BOLT",
+  "LEAK_TEST",
+  "AWAIT_SIGNOFF",
+  "CLOSED",
+  "HOLD",
+  "ESD_SAFE"
+ ],
+ "fixes": [
+  "clear_resume",
+  "engage_confirm",
+  "gas_before_bolt",
+  "head_lock_confirm",
+  "phys_confirm",
+  "resume_memory",
+  "resume_route"
+ ],
+ "v1_logic": {
+  "4": {
+   "states": 347,
+   "transitions": 710656,
+   "violations": {
+    "I1": 4096,
+    "I10": 5632,
+    "I8": 122880,
+    "I9": 15872
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 2,
+   "P3_example": [
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ],
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ]
+   ],
+   "P1_bound_scans": 11,
+   "P1_failing_states": 0,
+   "P2_states_checked": 25,
+   "P2_failing_states": 1,
+   "P2_example": [
+    [
+     "ESD_SAFE",
+     0,
+     4,
+     true,
+     "UNBOLT"
+    ],
+    [
+     "GASKET",
+     0,
+     4,
+     true,
+     "UNBOLT"
+    ]
+   ]
+  },
+  "8": {
+   "states": 531,
+   "transitions": 1087488,
+   "violations": {
+    "I1": 4096,
+    "I10": 5632,
+    "I8": 180224,
+    "I9": 23552
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 2,
+   "P3_example": [
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ],
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ]
+   ],
+   "P1_bound_scans": 15,
+   "P1_failing_states": 0,
+   "P2_states_checked": 41,
+   "P2_failing_states": 1,
+   "P2_example": [
+    [
+     "ESD_SAFE",
+     0,
+     8,
+     true,
+     "UNBOLT"
+    ],
+    [
+     "GASKET",
+     0,
+     8,
+     true,
+     "UNBOLT"
+    ]
+   ]
+  },
+  "12": {
+   "states": 715,
+   "transitions": 1464320,
+   "violations": {
+    "I1": 4096,
+    "I10": 5632,
+    "I8": 237568,
+    "I9": 31232
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 2,
+   "P3_example": [
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ],
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ]
+   ],
+   "P1_bound_scans": 19,
+   "P1_failing_states": 0,
+   "P2_states_checked": 57,
+   "P2_failing_states": 1,
+   "P2_example": [
+    [
+     "ESD_SAFE",
+     0,
+     12,
+     true,
+     "UNBOLT"
+    ],
+    [
+     "GASKET",
+     0,
+     12,
+     true,
+     "UNBOLT"
+    ]
+   ]
+  },
+  "32": {
+   "states": 1635,
+   "transitions": 3348480,
+   "violations": {
+    "I1": 4096,
+    "I10": 5632,
+    "I8": 524288,
+    "I9": 69632
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 2,
+   "P3_example": [
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ],
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ]
+   ],
+   "P1_bound_scans": 39,
+   "P1_failing_states": 0,
+   "P2_states_checked": 137,
+   "P2_failing_states": 1,
+   "P2_example": [
+    [
+     "ESD_SAFE",
+     0,
+     32,
+     true,
+     "UNBOLT"
+    ],
+    [
+     "GASKET",
+     0,
+     32,
+     true,
+     "UNBOLT"
+    ]
+   ]
+  },
+  "48": {
+   "states": 2371,
+   "transitions": 4855808,
+   "violations": {
+    "I1": 4096,
+    "I10": 5632,
+    "I8": 753664,
+    "I9": 100352
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 2,
+   "P3_example": [
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ],
+    [
+     "OPEN",
+     0,
+     0,
+     false,
+     "HEAD_OPEN"
+    ]
+   ],
+   "P1_bound_scans": 55,
+   "P1_failing_states": 0,
+   "P2_states_checked": 201,
+   "P2_failing_states": 1,
+   "P2_example": [
+    [
+     "ESD_SAFE",
+     0,
+     48,
+     true,
+     "UNBOLT"
+    ],
+    [
+     "GASKET",
+     0,
+     48,
+     true,
+     "UNBOLT"
+    ]
+   ]
+  }
+ },
+ "v2_full": {
+  "4": {
+   "states": 158,
+   "transitions": 323584,
+   "violations": {},
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 0,
+   "P3_example": null,
+   "P1_bound_scans": 15,
+   "P1_failing_states": 0,
+   "P2_states_checked": 34,
+   "P2_failing_states": 0,
+   "P2_example": null
+  },
+  "8": {
+   "states": 246,
+   "transitions": 503808,
+   "violations": {},
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 0,
+   "P3_example": null,
+   "P1_bound_scans": 23,
+   "P1_failing_states": 0,
+   "P2_states_checked": 58,
+   "P2_failing_states": 0,
+   "P2_example": null
+  },
+  "12": {
+   "states": 334,
+   "transitions": 684032,
+   "violations": {},
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 0,
+   "P3_example": null,
+   "P1_bound_scans": 31,
+   "P1_failing_states": 0,
+   "P2_states_checked": 82,
+   "P2_failing_states": 0,
+   "P2_example": null
+  },
+  "32": {
+   "states": 774,
+   "transitions": 1585152,
+   "violations": {},
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 0,
+   "P3_example": null,
+   "P1_bound_scans": 71,
+   "P1_failing_states": 0,
+   "P2_states_checked": 202,
+   "P2_failing_states": 0,
+   "P2_example": null
+  },
+  "48": {
+   "states": 1126,
+   "transitions": 2306048,
+   "violations": {},
+   "modes_reachable": 13,
+   "L1_failing_states": 0,
+   "L2_failing_states": 0,
+   "L2_example": [],
+   "P3_failing_states": 0,
+   "P3_example": null,
+   "P1_bound_scans": 103,
+   "P1_failing_states": 0,
+   "P2_states_checked": 298,
+   "P2_failing_states": 0,
+   "P2_example": null
+  }
+ },
+ "v2_as_specified": {
+  "4": {
+   "states": 313,
+   "transitions": 641024,
+   "violations": {
+    "I8": 36352
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 111,
+   "L2_failing_states": 111,
+   "L2_example": [
+    [
+     "ATMOS_CHECK",
+     1,
+     0,
+     false,
+     "IDLE"
+    ]
+   ]
+  },
+  "8": {
+   "states": 885,
+   "transitions": 1812480,
+   "violations": {
+    "I8": 101888
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 427,
+   "L2_failing_states": 427,
+   "L2_example": [
+    [
+     "ATMOS_CHECK",
+     1,
+     0,
+     false,
+     "IDLE"
+    ]
+   ]
+  },
+  "12": {
+   "states": 1745,
+   "transitions": 3573760,
+   "violations": {
+    "I8": 200192
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 935,
+   "L2_failing_states": 935,
+   "L2_example": [
+    [
+     "ATMOS_CHECK",
+     1,
+     0,
+     false,
+     "IDLE"
+    ]
+   ]
+  },
+  "32": {
+   "states": 10365,
+   "transitions": 21227520,
+   "violations": {
+    "I8": 1183232
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 6355,
+   "L2_failing_states": 6355,
+   "L2_example": [
+    [
+     "ATMOS_CHECK",
+     1,
+     0,
+     false,
+     "IDLE"
+    ]
+   ]
+  },
+  "48": {
+   "states": 22445,
+   "transitions": 45967360,
+   "violations": {
+    "I8": 2559488
+   },
+   "modes_reachable": 13,
+   "L1_failing_states": 14147,
+   "L2_failing_states": 14147,
+   "L2_example": [
+    [
+     "ATMOS_CHECK",
+     1,
+     0,
+     false,
+     "IDLE"
+    ]
+   ]
+  }
+ },
+ "mutants": {
+  "clear_resume": [
+   "L2",
+   "P2",
+   "P3"
+  ],
+  "engage_confirm": [
+   "I9"
+  ],
+  "esd": [
+   "I6"
+  ],
+  "gas_before_bolt": [
+   "I1"
+  ],
+  "gas_before_unbolt": [
+   "I1"
+  ],
+  "gas_hold": [
+   "I7"
+  ],
+  "head_lock_confirm": [
+   "I10"
+  ],
+  "leak_before_closed": [
+   "I4",
+   "P2",
+   "P3"
+  ],
+  "no_head_move_engaged": [
+   "I2",
+   "P2",
+   "P3"
+  ],
+  "phys_confirm": [
+   "I9"
+  ],
+  "resume_memory": [
+   "I8"
+  ],
+  "resume_route": [
+   "P2"
+  ],
+  "sequence_lock": [
+   "I3",
+   "I9"
+  ],
+  "signoff_before_closed": [
+   "I5"
+  ]
+ },
+ "all_mutants_detected": true
+}

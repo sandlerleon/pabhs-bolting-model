@@ -21,10 +21,23 @@ RR = json.load(io.open(os.path.join(HERE, "revision_results.json"), encoding="ut
 O = R["optimisation"]
 b1 = R["cycle"]["1 head, parallel flanges"]["bolting_total"]["median"]
 OB = O["B + 4 transfer channels"]
-TITLE = ("Automated bolting and head handling for multi-flange pressure-vessel closures: "
-         "a simulation-based design evaluation with a delayed-coking case study")
+TITLE = ("Throughput-constrained design and formal verification of automated multi-tool "
+         "assembly systems: a pressure-vessel closure case study")
 SM, MC, E5 = RR["R3_state_machine"], RR["R4_monte_carlo"], RR["R5_equations"]
 MB = MC["bootstrap"]["B 4 heads + 4 channels"]
+R2 = json.load(io.open(os.path.join(HERE, "revision2_results.json"), encoding="utf-8"))
+V2 = json.load(io.open(os.path.join(HERE, "plc_verify2_results.json"), encoding="utf-8"))
+FA = R2["G2_allocation"]["allocation_F"]
+P_F = [v["p_le_2.5h"] for v in FA["evaluation"].values() if "p_le_2.5h" in v]
+GM = R2["G3_des"]["models"]
+P_B_DES = [GM[k]["B"]["p_le_2.5h"] for k in GM if not k.startswith("M0")]
+SAVE = 1 - FA["cost_alpha0.5"] / FA["cost_uniform_B"]
+PRE = R2["G5_preload"]["farias"]["heldout_prediction"]["cell (all four factors known)"]
+PRE_CLS = R2["G5_preload"]["farias"]["heldout_prediction"]["friction class only"]
+R3 = json.load(io.open(os.path.join(HERE, "revision3_results.json"), encoding="utf-8"))
+REC = R3["H1_robust_allocation"]["recommended"]
+SAVE_R = 1 - REC["cost"] / FA["cost_uniform_B"]
+R_ALL = list(REC["search"].values()) + list(REC["confirmation"].values())
 
 
 def new_doc():
@@ -48,12 +61,12 @@ os.makedirs(OUT, exist_ok=True)
 
 # ------------------------------------------------------------------ highlights
 HL = [
-    "Monte Carlo cycle-time model built on the actual star-pattern tool travel",
-    "One torque head per flange cannot bolt a 92-bolt drum within 2.5 h",
-    "Four heads with a bolt-transfer channel each: %.2f h, meets 2.5 h in %.0f%%"
-    % (OB["bolting_total"]["median"], 100 * OB["p_bolting_le_2.5h"]),
-    "Nut-factor scatter, not \u00b12% torque accuracy, governs bolt preload",
-    "Exhaustive logic check finds deadlocks after ESD; a resume rule removes them",
+    "Cycle-time framework shows the bottleneck migrating as tools and feeders are added",
+    "Event-level simulation: synchronised heads make expected-delay models optimistic",
+    "Per-flange allocation meets the target \u226595%% of the time in every model, %.0f%% cheaper"
+    % (100 * SAVE_R),
+    "Public torque\u2013preload data confirm nut-factor scatter, not tool accuracy, governs",
+    "Progress and recovery checks found a re-closing trap that reachability checks missed",
 ]
 for h in HL:
     assert len(h) <= 85, (len(h), h)
@@ -74,31 +87,49 @@ P(d, "Journal of Manufacturing Systems", after=12)
 P(d, "Dear Editor,")
 P(d, "I am submitting the manuscript \u201c%s\u201d for consideration as a research paper in the "
   "Journal of Manufacturing Systems." % TITLE)
-P(d, "Large bolted closures on process vessels are opened and closed by hand in many plants, "
-  "following multi-pass tightening procedures that make the operation a recurring assembly task "
-  "in hazardous conditions. The manuscript treats an automated closure as a small assembly cell "
-  "and answers its configuration questions by simulation before the cell exists: how many "
-  "parallel tool stations and material-handling channels it needs, which work sequence it "
-  "should follow, whether its control logic is safe and free of deadlock, and whether its "
-  "handling concept is physically feasible. The case is a 92-bolt, three-flange delayed-coking "
-  "drum. One torque head per flange needs a median %.1f h and cannot meet a 2.5 h target; four "
-  "synchronised heads, each with its own bolt-transfer channel, give %.2f h and meet the target "
-  "in %.0f%% of 20,000 samples, a ranking that holds in every sample under three input models. "
-  "Exhaustive verification of the controller, carried out up to the real 32- and 48-bolt "
-  "flange sizes, finds no safety violation but shows that the interlocks as first specified "
-  "deadlock after an interrupted sequence, which an explicit resume rule removes."
-  % (b1, OB["bolting_total"]["median"], 100 * OB["p_bolting_le_2.5h"]))
-P(d, "I believe the paper fits the journal\u2019s scope in manufacturing-system design and "
-  "simulation, assembly automation and the verification of manufacturing control logic. It "
+P(d, "The manuscript addresses a general manufacturing-systems problem: how to configure an "
+  "automated multi-tool assembly station before it exists \u2014 how many parallel tools and "
+  "material-transfer channels each station needs, how they should be allocated between "
+  "fixtures under a cost constraint, where the bottleneck moves as resources are added, and "
+  "whether the coordinating logic is safe and live. It develops a cycle-time framework, a "
+  "cost-constrained resource allocation, a discrete-event simulation and an exhaustive "
+  "verification method for these questions and tests them on a 92-bolt, three-flange "
+  "pressure-vessel closure.")
+P(d, "The main findings are these. As torque heads are added, the bottleneck migrates from tool "
+  "work to fastener transfer and then to supporting operations; the framework reproduces this "
+  "migration across 35 synthetic configurations. One head per flange needs a median %.1f h "
+  "against a 2.5 h bolting target. Four heads with a transfer channel each meet the target in "
+  "%.0f%% of samples under an expected-delay model but in only %.0f\u2013%.0f%% once retries, "
+  "reviews and per-bolt variation are simulated as individual events, because each station "
+  "waits for its slowest head. The cheapest per-flange allocation that meets it in at least "
+  "95%% of samples under every variability model attains %.0f\u2013%.0f%%, confirmed on "
+  "independent draws, at %.0f%% lower equipment cost; an allocation half a unit cheaper falls "
+  "just short in the two most pessimistic models, and the paper reports it as such. On public "
+  "data, calibrated nut factors predict held-out bolt preload with a mean absolute percentage "
+  "error of %.1f%% when process conditions are known and %.1f%% when only the friction class is "
+  "known, and a bolt-interaction model reproduces a published flange study; in that model "
+  "eight simultaneous heads preserve preload uniformity, but a compliant gasketed joint would "
+  "need check passes that no allocation of the recommended size absorbs. Verification with progress and recovery properties found and "
+  "removed defects that a reachability check had missed, including a trap that made re-closing "
+  "unreachable after an interrupted opening and a transition that recorded all bolts as engaged "
+  "before any was inserted; the corrected controller satisfies all its properties for flanges "
+  "of 4 to 48 bolts."
+  % (b1, 100 * OB["p_bolting_le_2.5h"], 100 * min(P_B_DES), 100 * max(P_B_DES),
+     100 * min(R_ALL), 100 * max(R_ALL), 100 * SAVE_R, PRE["MAPE_pct"], PRE_CLS["MAPE_pct"]))
+P(d, "I believe the paper fits the journal\u2019s scope in manufacturing-system configuration, "
+  "resource allocation and bottleneck analysis, discrete-event simulation, assembly automation "
+  "and the verification of manufacturing control logic. It "
   "states plainly that its results are model predictions from stated assumptions, documents the "
   "derivation and source of every equation and the convergence of the simulation, and closes "
-  "with a validation plan whose acceptance criteria could overturn its predictions.")
+  "with a validation plan whose acceptance criteria could overturn its predictions. Its "
+  "external benchmarks are presented as subsystem benchmarks, not as validation of the "
+  "integrated system.")
 P(d, "An earlier, non-quantitative description of the architecture was submitted by me in "
   "response to an industrial open-innovation challenge; it was not peer reviewed or published "
   "and contained none of the models or results reported here. The manuscript is original, has "
   "not been published and is not under consideration elsewhere. I am the sole author, I have no "
   "competing interests, and the work received no external funding. The models, verification "
-  "scripts and figure generators are openly available at "
+  "and benchmark scripts and figure generators are openly available at "
   "https://github.com/sandlerleon/pabhs-bolting-model and archived at "
   "https://doi.org/10.5281/zenodo.22969547. Generative AI (Claude, Anthropic) assisted with "
   "literature search, model implementation and drafting; I reviewed and edited all content, "
@@ -113,7 +144,9 @@ d.save(os.path.join(OUT, "PABHS_JMS_Cover_Letter.docx"))
 FIGS = [("figure1_architecture", "Fig1"), ("figure2_sequence", "Fig2"), ("figure3_state_machine", "Fig3"),
         ("figure4_cycle_time", "Fig4"), ("figure5_sensitivity", "Fig5"), ("figure6_optimisation", "Fig6"),
         ("figure7_feasibility", "Fig7"), ("figure8_preload", "Fig8"), ("figure9_manipulator", "Fig9"),
-        ("figure10_fmea", "Fig10"), ("figureA1_mc_convergence", "FigA1")]
+        ("figure10_fmea", "Fig10"), ("figure11_framework", "Fig11"), ("figure12_allocation", "Fig12"),
+        ("figure13_des", "Fig13"), ("figure14_elastic", "Fig14"),
+        ("figure15_preload_benchmark", "Fig15"), ("figureA1_mc_convergence", "FigA1")]
 fd = os.path.join(OUT, "figures")
 os.makedirs(fd, exist_ok=True)
 for src, dst in FIGS:

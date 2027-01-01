@@ -1,0 +1,58 @@
+H1 search replicate ...
+H1 confirmation replicate ...
+H1 robust (search, alpha 0.5): [{'alloc': {'bottom head': [8, 2], 'top head': [4, 2], 'feed inlet': [1, 1]}, 'cost': 15.5, 'P_min': 0.9584}, {'alloc': {'bottom head': [8, 3], 'top head': [4, 2], 'feed inlet': [1, 1]}, 'cost': 16.0, 'P_min': 0.9654}, {'alloc': {'bottom head': [8, 2], 'top head': [4, 3], 'feed inlet': [1, 1]}, 'cost': 16.0, 'P_min': 0.961}]
+H1 B (uniform)      cost 18.00  search min 0.7308  confirm min 0.7440  {'top head': [4, 4], 'bottom head': [4, 4], 'feed inlet': [4, 4]}
+H1 F (revision 2)   cost 15.00  search min 0.9408  confirm min 0.9412  {'bottom head': [8, 2], 'top head': [4, 1], 'feed inlet': [1, 1]}
+H1 search rank 1    cost 15.50  search min 0.9584  confirm min 0.9596  {'bottom head': [8, 2], 'top head': [4, 2], 'feed inlet': [1, 1]}
+H1 search rank 2    cost 16.00  search min 0.9654  confirm min 0.9666  {'bottom head': [8, 3], 'top head': [4, 2], 'feed inlet': [1, 1]}
+H1 search rank 3    cost 16.00  search min 0.9610  confirm min 0.9616  {'bottom head': [8, 2], 'top head': [4, 3], 'feed inlet': [1, 1]}
+H1 search rank 4    cost 16.00  search min 0.9526  confirm min 0.9504  {'bottom head': [8, 2], 'top head': [4, 1], 'feed inlet': [2, 1]}
+H1 search rank 5    cost 16.50  search min 0.9688  confirm min 0.9670  {'bottom head': [8, 3], 'top head': [4, 3], 'feed inlet': [1, 1]}
+H1 recommended: {'bottom head': [8, 2], 'top head': [4, 2], 'feed inlet': [1, 1]} 15.5 {'p05_h': 2.92, 'median_h': 3.461, 'p95_h': 4.04}
+H2 passes needed {'stiff ring flange (k1 = 0.025, M72 benchmark)': {'B': 1, 'F': 1}, 'moderate (k1 = 0.10)': {'B': 1, 'F': 1}, 'compliant gasketed (k1 = 0.20, k2 = 0.10)': {'B': 4, 'F': 4}, 'with flange-wide coupling (k1 = 0.10, g = 0.5)': {'B': 5, 'F': 5}}
+H2 stiff ring flange (k1 = 0.025, M72 benchmark) {'48-bolt head, 1 head': (0.979, 1, 0.0984), '48-bolt head, 4 heads (B)': (0.979, 1, 0.0984), '48-bolt head, 8 heads (F)': (0.979, 1, 0.0984), '32-bolt head, 1 head': (0.979, 1, 0.0975), '32-bolt head, 4 heads (B, F)': (0.979, 1, 0.0975), '32-bolt head, 8 heads': (0.979, 1, 0.0975)}
+H2 moderate (k1 = 0.10) {'48-bolt head, 1 head': (0.901, 1, 0.0985), '48-bolt head, 4 heads (B)': (0.901, 1, 0.0985), '48-bolt head, 8 heads (F)': (0.901, 1, 0.0985), '32-bolt head, 1 head': (0.901, 1, 0.0975), '32-bolt head, 4 heads (B, F)': (0.901, 1, 0.0975), '32-bolt head, 8 heads': (0.901, 1, 0.0975)}
+H2 compliant gasketed (k1 = 0.20, k2 = 0.10) {'48-bolt head, 1 head': (0.4889, 4, 0.1033), '48-bolt head, 4 heads (B)': (0.4889, 4, 0.1046), '48-bolt head, 8 heads (F)': (0.491, 4, 0.1065), '32-bolt head, 1 head': (0.4889, 4, 0.1027), '32-bolt head, 4 heads (B, F)': (0.4889, 4, 0.1045), '32-bolt head, 8 heads': (0.4889, 4, 0.1067)}
+H2 with flange-wide coupling (k1 = 0.10, g = 0.5) {'48-bolt head, 1 head': (0.2929, 6, 0.1242), '48-bolt head, 4 heads (B)': (0.3609, 5, 0.1181), '48-bolt head, 8 heads (F)': (0.4422, 4, 0.1112), '32-bolt head, 1 head': (0.2922, 6, 0.1238), '32-bolt head, 4 heads (B, F)': (0.3931, 5, 0.1146), '32-bolt head, 8 heads': (0.5073, 4, 0.1057)}
+H2 seq vs sim {'stiff ring flange (k1 = 0.025, M72 benchmark)|N48 r8': 0.0, 'stiff ring flange (k1 = 0.025, M72 benchmark)|N32 r4': 0.0, 'moderate (k1 = 0.10)|N48 r8': 0.0, 'moderate (k1 = 0.10)|N32 r4': 0.0, 'compliant gasketed (k1 = 0.20, k2 = 0.10)|N48 r8': 0.0, 'compliant gasketed (k1 = 0.20, k2 = 0.10)|N32 r4': 0.0, 'with flange-wide coupling (k1 = 0.10, g = 0.5)|N48 r8': 0.1396, 'with flange-wide coupling (k1 = 0.10, g = 0.5)|N32 r4': 0.092}
+H2 passes B k=1  P_min 0.9258  M1 median 1.789
+H2 passes F k=1  P_min 0.9812  M1 median 1.593
+H2 passes R k=1  P_min 0.9882  M1 median 1.523
+H2 passes B k=2  P_min 0.7716  M1 median 2.013
+H2 passes F k=2  P_min 0.9536  M1 median 1.767
+H2 passes R k=2  P_min 0.9696  M1 median 1.700
+H2 passes B k=3  P_min 0.5350  M1 median 2.235
+H2 passes F k=3  P_min 0.8948  M1 median 1.948
+H2 passes R k=3  P_min 0.9250  M1 median 1.880
+H2 passes B k=4  P_min 0.3174  M1 median 2.472
+H2 passes F k=4  P_min 0.7736  M1 median 2.124
+H2 passes R k=4  P_min 0.8234  M1 median 2.056
+H2 passes B k=5  P_min 0.1634  M1 median 2.694
+H2 passes F k=5  P_min 0.6094  M1 median 2.301
+H2 passes R k=5  P_min 0.6856  M1 median 2.236
+H2 robust with 3 check passes: {'min_cost_robust': {'alloc': {'bottom head': [8, 3], 'top head': [4, 2], 'feed inlet': [2, 1]}, 'cost': 17.0, 'P_min_search': 0.9538, 'P_min_confirmation': 0.9518}, 'highest_worst_case': {'alloc': {'bottom head': [8, 8], 'top head': [8, 8], 'feed inlet': [4, 4]}, 'cost': 30.0, 'P_min_search': 0.9874}, 'R_P_min_confirmation': 0.9192}
+H2 robust with 4 check passes: {'min_cost_robust': {'alloc': {'bottom head': [8, 3], 'top head': [8, 2], 'feed inlet': [2, 1]}, 'cost': 21.0, 'P_min_search': 0.9526, 'P_min_confirmation': 0.9494}, 'highest_worst_case': {'alloc': {'bottom head': [8, 7], 'top head': [8, 6], 'feed inlet': [4, 2]}, 'cost': 27.5, 'P_min_search': 0.9702}, 'R_P_min_confirmation': 0.8216}
+H3 B K= 4 factor 3.00  M1 3.581 h P 0.0416 | M3b P 0.0120
+H3 B K= 6 factor 2.00  M1 2.801 h P 0.2884 | M3b P 0.1476
+H3 B K= 8 factor 1.50  M1 2.397 h P 0.5854 | M3b P 0.3764
+H3 B K=10 factor 1.20  M1 2.157 h P 0.7750 | M3b P 0.6060
+H3 B K=12 factor 1.00  M1 2.009 h P 0.8714 | M3b P 0.7440
+H3 B K=13 factor 1.00  M1 2.003 h P 0.8788 | M3b P 0.7350
+H3 B K=16 factor 1.00  M1 2.001 h P 0.8754 | M3b P 0.7452
+H3 F K= 4 factor 3.25  M1 3.140 h P 0.1442 | M3b P 0.1034
+H3 F K= 6 factor 2.17  M1 2.467 h P 0.5306 | M3b P 0.4422
+H3 F K= 8 factor 1.62  M1 2.151 h P 0.8032 | M3b P 0.7252
+H3 F K=10 factor 1.30  M1 1.942 h P 0.9156 | M3b P 0.8670
+H3 F K=12 factor 1.08  M1 1.811 h P 0.9588 | M3b P 0.9320
+H3 F K=13 factor 1.00  M1 1.762 h P 0.9698 | M3b P 0.9458
+H3 F K=16 factor 1.00  M1 1.761 h P 0.9704 | M3b P 0.9406
+H3 R K= 4 factor 3.25  M1 3.107 h P 0.1616 | M3b P 0.1394
+H3 R K= 6 factor 2.17  M1 2.413 h P 0.5676 | M3b P 0.5114
+H3 R K= 8 factor 1.62  M1 2.082 h P 0.8456 | M3b P 0.7858
+H3 R K=10 factor 1.30  M1 1.872 h P 0.9428 | M3b P 0.9064
+H3 R K=12 factor 1.08  M1 1.740 h P 0.9728 | M3b P 0.9514
+H3 R K=13 factor 1.00  M1 1.687 h P 0.9782 | M3b P 0.9580
+H3 R K=16 factor 1.00  M1 1.696 h P 0.9842 | M3b P 0.9640
+H4 {'slope': 22, 'intercept': 70, 'exact_for_N_1_to_16': True} N12 334 classes 201 merges none
+saved revision3_results.json
+EXIT 0
